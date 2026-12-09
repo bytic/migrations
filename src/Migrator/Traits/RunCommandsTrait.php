@@ -4,6 +4,7 @@ namespace ByTIC\Migrations\Migrator\Traits;
 
 use Phinx\Console\PhinxApplication;
 use Symfony\Component\Console\Input\ArrayInput;
+use Symfony\Component\Console\Output\ConsoleOutput;
 
 /**
  * Trait RunCommandsTrait
@@ -43,11 +44,9 @@ trait RunCommandsTrait
         $phinx = new PhinxApplication();
         $command = $phinx->find($command);
 
-        $arguments['command'] = $command;
+        $arguments['command'] = $command->getName();
         $arguments['--configuration'] = $this->getCachedConfigPath();
 
-        $input = new ArrayInput($arguments);
-        /** @noinspection PhpUnhandledExceptionInspection */
-        return $command->run(new ArrayInput($arguments), $output);
+        return $command->run(new ArrayInput($arguments), $output ?? new ConsoleOutput());
     }
 }

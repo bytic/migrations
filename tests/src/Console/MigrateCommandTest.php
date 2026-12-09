@@ -21,14 +21,12 @@ class MigrateCommandTest extends AbstractTest
 
         Container::getInstance()->set('migrations.migrator', $migrator);
 
-        $applicationConsole = new \Symfony\Component\Console\Application();
-        $applicationConsole->add(new MigrateCommand());
-        $command = $applicationConsole->get('migrations:migrate');
+        $command = new MigrateCommand();
+        self::assertSame('migrations:migrate', $command->getName());
 
         $commandTester = new CommandTester($command);
         $commandTester->execute([]);
 
-        $output = $commandTester->getDisplay();
-//        static::assertStringContainsString('Routes  cached successfully!', $output);
+        self::assertSame(0, $commandTester->getStatusCode());
     }
 }

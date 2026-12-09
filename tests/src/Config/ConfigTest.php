@@ -69,4 +69,33 @@ class ConfigTest extends AbstractTest
             $params['environments']['local']
         );
     }
+
+    public function test_environment_values_preserve_zero()
+    {
+        $previousPassword = $_ENV['DB_PASSWORD'] ?? null;
+        try {
+            $_ENV['DB_PASSWORD'] = '0';
+            $config = new Config();
+            $config->addEnviromentFromEnv('local');
+            $_ENV['DB_PASSWORD'] = 'different';
+            $config->addEnviromentFromEnv('explicit', ['pass' => '0']);
+
+            self::assertSame('0', $config->toArray()['environments']['local']['pass']);
+            self::assertSame('0', $config->toArray()['environments']['explicit']['pass']);
+        } finally {
+            if ($previousPassword === null) {
+                unset($_ENV['DB_PASSWORD']);
+            } else {
+                $_ENV['DB_PASSWORD'] = $previousPassword;
+            }
+        }
+    }
+
+    public function test_save_php_reports_write_failures()
+    {
+        $this->expectException(\RuntimeException::class);
+        $this->expectExceptionMessage('Unable to write migrations configuration');
+
+        (new Config())->savePhp(TEST_FIXTURE_PATH);
+    }
 }
