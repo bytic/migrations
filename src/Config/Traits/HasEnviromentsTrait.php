@@ -23,10 +23,10 @@ trait HasEnviromentsTrait
             'pass'    => 'DB_PASSWORD',
         ];
         foreach ($env as $param => $envName) {
-            if (!empty($config[$param])) {
+            if (isset($config[$param]) && $config[$param] !== '') {
                 continue;
             }
-            if (empty($_ENV[$envName])) {
+            if (!isset($_ENV[$envName]) || $_ENV[$envName] === '') {
                 continue;
             }
             $config[$param] = $_ENV[$envName];

@@ -1,5 +1,6 @@
-# migrations
-Wrapper for Bytic framework of phinx
+# ByTIC Migrations
+
+A ByTIC integration for [Phinx](https://phinx.org/).
 
 [![Latest Version on Packagist](https://img.shields.io/packagist/v/bytic/migrations.svg?style=flat-square)](https://packagist.org/packages/bytic/migrations)
 [![Latest Stable Version](https://poser.pugx.org/bytic/migrations/v/stable)](https://packagist.org/packages/bytic/migrations)
@@ -8,8 +9,40 @@ Wrapper for Bytic framework of phinx
 [![Software License](https://img.shields.io/badge/license-MIT-brightgreen.svg?style=flat-square)](LICENSE)
 [![Total Downloads](https://img.shields.io/packagist/dt/bytic/migrations.svg?style=flat-square)](https://packagist.org/packages/bytic/migrations)
 
-[![Build Status](https://img.shields.io/travis/bytic/migrations/master.svg?style=flat-square)](https://travis-ci.org/bytic/framework)
 [![Quality Score](https://img.shields.io/scrutinizer/g/bytic/migrations.svg?style=flat-square)](https://scrutinizer-ci.com/g/bytic/migrations)
 [![StyleCI](https://styleci.io/repos/191731178/shield?branch=master)](https://styleci.io/repos/227572333)
 
+## Requirements
+
+PHP 8.1 or later and Phinx 0.16.12 or later in the 0.16 series are required.
+Symfony Console 6.4, 7 and 8 are supported. Symfony 8 requires PHP 8.4 or later.
+Older PHP, Phinx and ByTIC dependency versions require an earlier package release.
+
+## Installation
+
+```sh
+composer require bytic/migrations
+```
+
+Register `ByTIC\Migrations\MigrationsServiceProvider` with the application and
+configure the migration paths and database environments through the
+`migrations` application configuration. Without application configuration,
+the package detects `database/migrations` and `database/seeds` under the
+application base path and reads database settings from `DB_ADAPTER`, `DB_HOST`,
+`DB_DATABASE`, `DB_USERNAME` and `DB_PASSWORD`.
+
+```sh
+php vendor/bin/bytic migrations:create CreateUsers
+php vendor/bin/bytic migrations:migrate
+```
+
+The generated Phinx configuration is cached in
+`bootstrap/cache/migrations.php`. Delete this file after changing migration
+configuration or database settings. It can contain database credentials, so
+keep it out of version control and restrict access to the cache directory.
+
+## Development
+
+Install dependencies with `composer install` and run the test suite with
+`composer test`. The tests require the PDO SQLite extension.
 

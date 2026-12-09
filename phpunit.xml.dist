@@ -1,23 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-         xsi:noNamespaceSchemaLocation="https://schema.phpunit.de/9.3/phpunit.xsd"
+         xsi:noNamespaceSchemaLocation="https://schema.phpunit.de/10.5/phpunit.xsd"
          colors="true"
-         bootstrap="tests/bootstrap.php" failOnRisky="true" failOnWarning="true"
-         verbose="true">
-    <coverage processUncoveredFiles="true">
+         bootstrap="tests/bootstrap.php" failOnRisky="true" failOnWarning="true">
+    <source>
         <include>
             <directory suffix=".php">./src</directory>
         </include>
         <exclude>
             <file>./src/phinx.php</file>
         </exclude>
-    </coverage>
+    </source>
     <testsuites>
         <testsuite name="ByTIC Framework Test Suite">
-            <directory>./tests/src</directory>
+            <directory suffix="Test.php">./tests/src</directory>
+            <exclude>./tests/src/AbstractTest.php</exclude>
         </testsuite>
     </testsuites>
-    <!-- Filter for coverage reports. -->
-    <php>
-    </php>
 </phpunit>

@@ -2,6 +2,8 @@
 
 namespace ByTIC\Migrations\Config\Traits;
 
+use RuntimeException;
+
 /**
  * Trait GenerateContentTrait
  * @package ByTIC\Migrations\Config\Traits
@@ -13,7 +15,9 @@ trait GenerateContentTrait
      */
     public function savePhp($configPath)
     {
-        file_put_contents($configPath, $this->generatePhpContent());
+        if (@file_put_contents($configPath, $this->generatePhpContent(), LOCK_EX) === false) {
+            throw new RuntimeException(sprintf('Unable to write migrations configuration to "%s".', $configPath));
+        }
     }
 
     /**
