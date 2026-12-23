@@ -29,6 +29,10 @@ class MigrateCommand extends Command
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
         $migrator = migrator();
-        return $migrator->migrate($input->getArguments(), $output);
+        $arguments = $input->getArguments();
+        if (!$input->isInteractive()) {
+            $arguments['--interactive'] = false;
+        }
+        return $migrator->migrate($arguments, $output);
     }
 }

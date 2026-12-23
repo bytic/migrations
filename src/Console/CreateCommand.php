@@ -22,7 +22,7 @@ class CreateCommand extends Command
         $this->setName('migrations:create');
 
         $this->setDescription('Create a new migration')
-            ->addArgument('name', InputArgument::OPTIONAL, 'Class name of the migration (in CamelCase)')
+            ->addArgument('name', InputArgument::OPTIONAL, 'Phinx class name (omit for Doctrine)')
             ->setHelp(
                 sprintf(
                     '%sCreates a new database migration%s',
@@ -40,6 +40,10 @@ class CreateCommand extends Command
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
         $migrator = migrator();
-        return $migrator->create($input->getArguments(), $output);
+        $arguments = $input->getArguments();
+        if (!$input->isInteractive()) {
+            $arguments['--interactive'] = false;
+        }
+        return $migrator->create($arguments, $output);
     }
 }
