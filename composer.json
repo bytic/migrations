@@ -28,6 +28,8 @@
     "bytic/console": "^1.0|^2.0",
     "bytic/container": "^2.0",
     "bytic/dotenv": "^4.0",
+    "doctrine/dbal": "^3.6|^4.0",
+    "doctrine/migrations": "^3.10",
     "robmorgan/phinx": "^0.16.12",
     "symfony/console": "^6.4|^7.0|^8.0",
     "symfony/dotenv": "^6.4|^7.0|^8.0"

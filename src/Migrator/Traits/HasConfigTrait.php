@@ -63,7 +63,9 @@ trait HasConfigTrait
             throw new RuntimeException(sprintf('Unable to create migrations cache directory "%s".', $directory));
         }
 
-        $this->getConfig()->savePhp($path);
+        $params = $this->getConfig()->toArray();
+        unset($params['providers'], $params['default_provider'], $params['doctrine']);
+        Config::fromConfig($params)->savePhp($path);
     }
 
     protected function initConfig()
