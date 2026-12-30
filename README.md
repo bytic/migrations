@@ -16,7 +16,7 @@ A ByTIC migration wrapper for [Phinx](https://phinx.org/) and
 
 ## Requirements
 
-PHP 8.1 or later, Phinx 0.16.12 and Doctrine Migrations 3.10 are required.
+PHP 8.1 or later (8.2 for the current dependencies of Phinx), Phinx 0.16.12 and Doctrine Migrations 3.10 are required.
 Symfony Console 6.4, 7 and 8 are supported. Symfony 8 requires PHP 8.4 or later.
 Older PHP, Phinx and ByTIC dependency versions require an earlier package release.
 
