@@ -53,6 +53,29 @@ class HasConfigTraitTest extends AbstractTest
         }
     }
 
+    public function test_generated_file_is_deleted_and_custom_file_is_kept()
+    {
+        $basePath = sys_get_temp_dir() . '/bytic-migrations-' . bin2hex(random_bytes(8));
+        mkdir($basePath . '/bootstrap/cache', 0777, true);
+        Helper::setBasePath($basePath);
+        $migrator = new Migrator();
+
+        try {
+            $path = $migrator->getCachedConfigPath();
+            self::assertNull($migrator->customConfigPath());
+            self::assertFileDoesNotExist($path);
+
+            file_put_contents($path, "<?php\n\nreturn ['paths' => []];\n");
+            self::assertSame($path, $migrator->customConfigPath());
+            self::assertFileExists($path);
+        } finally {
+            @unlink($basePath . '/bootstrap/cache/migrations.php');
+            rmdir($basePath . '/bootstrap/cache');
+            rmdir($basePath . '/bootstrap');
+            rmdir($basePath);
+        }
+    }
+
     public function test_configuration_errors_are_not_silenced()
     {
         $originalContainer = Container::getInstance();

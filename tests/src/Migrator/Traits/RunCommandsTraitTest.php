@@ -48,6 +48,7 @@ PHP;
             self::assertStringContainsString('create_example.php', $process->getOutput());
             self::assertStringContainsString('All Done', $process->getOutput());
             self::assertCount(1, glob($basePath . '/migrations/*_create_example.php'));
+            self::assertFileDoesNotExist($basePath . '/bootstrap/cache/migrations.php');
         } finally {
             foreach (glob($basePath . '/migrations/*.php') as $file) {
                 unlink($file);
