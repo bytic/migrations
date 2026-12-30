@@ -18,7 +18,7 @@ class RunCommandsTraitTest extends AbstractTest
     {
         /** @var Migrator|Mock $migrator */
         $migrator = \Mockery::mock(Migrator::class)->shouldAllowMockingProtectedMethods()->makePartial();
-        $migrator->shouldReceive('runCommand')->with('migrate',[], null)->once()->andReturn(true);
+        $migrator->shouldReceive('runCommand')->with('migrate', [], null)->once()->andReturn(true);
 
         self::assertSame(true, $migrator->migrate());
     }
@@ -48,6 +48,7 @@ PHP;
             self::assertStringContainsString('create_example.php', $process->getOutput());
             self::assertStringContainsString('All Done', $process->getOutput());
             self::assertCount(1, glob($basePath . '/migrations/*_create_example.php'));
+            self::assertFileDoesNotExist($basePath . '/bootstrap/cache/migrations.php');
         } finally {
             foreach (glob($basePath . '/migrations/*.php') as $file) {
                 unlink($file);
