@@ -25,7 +25,7 @@
   "require": {
     "php": "^8.1",
     "bytic/config": "^2.0",
-    "bytic/console": "^1.0",
+    "bytic/console": "^1.0|^2.0",
     "bytic/container": "^2.0",
     "bytic/dotenv": "^4.0",
     "robmorgan/phinx": "^0.16.12",
