@@ -93,7 +93,6 @@ class HasConfigTraitTest extends AbstractTest
             Container::setInstance($originalContainer);
             \Nip\Container\Utility\Container::container(true);
         }
-
     }
 
     public function test_application_configuration_is_used()
